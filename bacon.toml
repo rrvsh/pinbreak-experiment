@@ -1,6 +1,6 @@
 [jobs.run]
 command = [ "nix", "run" ]
-watch = [ "src" ]
+watch = [ "src", "templates" ]
 need_stdout = true
 allow_warnings = true
 background = false
