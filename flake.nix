@@ -7,19 +7,20 @@
     let
       pkgs = inputs.nixpkgs.legacyPackages.aarch64-darwin;
       naersk' = pkgs.callPackage inputs.naersk { };
-      devDependencies = with pkgs; [
-        just
-        rustfmt
-        clippy
-      ];
-      dependencies = with pkgs; [
-        rustc
-        cargo
-      ];
     in
     {
       devShells.aarch64-darwin.default = pkgs.mkShell {
-        buildInputs = devDependencies ++ dependencies;
+        buildInputs = with pkgs; [
+          bacon
+          cargo
+          clippy
+          deadnix
+          just
+          nixfmt-tree
+          rustc
+          rustfmt
+          statix
+        ];
         nativeBuildInputs = [ pkgs.pkg-config ];
       };
       packages.aarch64-darwin.default = naersk'.buildPackage { src = ./.; };
