@@ -18,7 +18,7 @@ format-rust:
   cargo fmt
 
 lint-rust:
-  cargo clippy --fix
+  cargo clippy --fix --allow-dirty
 
 test-rust:
   cargo check
