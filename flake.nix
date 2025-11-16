@@ -11,6 +11,7 @@
     {
       devShells.aarch64-darwin.default = pkgs.mkShell {
         buildInputs = with pkgs; [
+          bacon
           cargo
           clippy
           deadnix
