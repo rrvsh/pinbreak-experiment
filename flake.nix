@@ -13,9 +13,12 @@
         buildInputs = with pkgs; [
           cargo
           clippy
+          deadnix
           just
+          nixfmt-tree
           rustc
           rustfmt
+          statix
         ];
         nativeBuildInputs = [ pkgs.pkg-config ];
       };
