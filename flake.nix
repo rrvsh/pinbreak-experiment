@@ -20,5 +20,12 @@
         buildInputs = devDependencies ++ dependencies;
         nativeBuildInputs = [ pkgs.pkg-config ];
       };
+      packages.aarch64-darwin.default = pkgs.rustPlatform.buildRustPackage {
+        name = "pinbreak";
+        src = ./.;
+        buildInputs = devDependencies ++ dependencies;
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        cargoHash = "sha256-smwx7IDFpBfzqIMkbLrSGZ/izzNVvaUBbzH3oY/PzKs=";
+      };
     };
 }

@@ -1,5 +1,8 @@
 run:
-  cargo run
+  nix run
+
+build:
+  nix build
 
 check: format lint test
 
